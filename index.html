@@ -1,0 +1,494 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>一花端口验证成功</title>
+    <link href="yibazhan/css/css2?family=Roboto:wght@400%3B500%3B700&amp;display=swap.css" rel="stylesheet">
+    <style>
+        /* 基础重置 + MD3全局样式 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Roboto', sans-serif;
+            --md3-primary: #6200ee;
+            --md3-primary-light: #bb86fc;
+            --md3-secondary: #03dac6;
+            --md3-surface: #ffffff;
+            --md3-on-surface: #121212;
+            --md3-on-primary: #ffffff;
+            --md3-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --md3-radius: 16px;
+        }
+
+        body {
+            background: linear-gradient(180deg, var(--md3-primary) 0%, #ff2f8e 100%);
+            min-height: 100vh;
+            padding: 50px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* MD3卡片样式（企业级质感） */
+        .md3-card {
+            background: var(--md3-surface);
+            border-radius: var(--md3-radius);
+            padding: 40px 20px 20px;
+            width: 90%;
+            max-width: 380px;
+            position: relative;
+            box-shadow: var(--md3-shadow);
+            transition: box-shadow 0.3s ease, transform 0.3s ease;
+            z-index: 10;
+            animation: fadeIn 0.8s ease-out;
+        }
+        .md3-card:hover {
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+            transform: translateY(-5px);
+        }
+
+        /* MD3头像样式 */
+        .md3-avatar {
+            width: 88px;
+            height: 88px;
+            border-radius: 50%;
+            position: absolute;
+            top: -44px;
+            left: 50%;
+            transform: translateX(-50%);
+            border: 4px solid var(--md3-surface);
+            overflow: hidden;
+            box-shadow: 0 0 16px rgba(98, 0, 238, 0.6);
+            background: var(--md3-surface);
+            transition: transform 0.3s ease;
+        }
+        .md3-avatar:hover {
+            transform: translateX(-50%) scale(1.05);
+        }
+        .md3-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* MD3文本样式 */
+        .md3-title {
+            text-align: center;
+            font-size: 22px;
+            font-weight: 500;
+            color: var(--md3-on-surface);
+            margin-bottom: 16px;
+            letter-spacing: 0.5px;
+            animation: titleGlow 3s infinite;
+        }
+        .md3-slogan {
+            text-align: center;
+            font-size: 16px;
+            color: rgba(18, 18, 18, 0.8);
+            line-height: 1.5;
+            margin-bottom: 24px;
+        }
+        .md3-channel {
+            text-align: center;
+            font-size: 14px;
+            color: #f57c00;
+            margin-bottom: 32px;
+            font-weight: 500;
+        }
+        .md3-gongyi {
+            text-align: center;
+            font-size: 24px;
+            color: var(--md3-on-surface);
+            margin-bottom: 24px;
+            font-weight: 500;
+        }
+
+        /* MD3倒计时样式 */
+        .md3-time-row {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 36px;
+        }
+        .md3-time-item {
+            width: 56px;
+            height: 52px;
+            border-radius: 8px;
+            color: var(--md3-on-primary);
+            font-size: 18px;
+            font-weight: 500;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            line-height: 1.2;
+            background: var(--md3-primary);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+        .md3-time-item:hover {
+            transform: translateY(-3px);
+        }
+        .md3-time-item:nth-child(1) { background: #7dc04c; }
+        .md3-time-item:nth-child(2) { background: #f8a539; }
+        .md3-time-item:nth-child(3) { background: #41a1e0; }
+        .md3-time-item:nth-child(4) { background: #3aa3e3; }
+
+        /* MD3按钮样式（带点击涟漪效果） */
+        .md3-button-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .md3-btn {
+            height: 48px;
+            background: linear-gradient(90deg, var(--md3-primary) 0%, #9c27b0 100%);
+            border: none;
+            border-radius: 24px;
+            color: var(--md3-on-primary);
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: opacity 0.2s ease, transform 0.1s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .md3-btn:hover {
+            opacity: 0.92;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        .md3-btn:active {
+            transform: scale(0.98);
+        }
+        /* MD3按钮涟漪效果 */
+        .md3-btn .ripple {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(0);
+            animation: ripple 0.6s linear;
+        }
+        @keyframes ripple {
+            to {
+                transform: scale(2.5);
+                opacity: 0;
+            }
+        }
+
+        /* 音乐控制按钮 */
+        .music-control {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--md3-primary);
+            color: var(--md3-on-primary);
+            border: none;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: var(--md3-shadow);
+            z-index: 100;
+            transition: transform 0.3s ease;
+        }
+        .music-control:hover {
+            transform: scale(1.1);
+        }
+
+        /* 雪花样式（绝对定位，不干扰页面布局） */
+        .snowflake {
+            position: absolute;
+            color: var(--md3-surface);
+            font-size: 16px;
+            user-select: none;
+            opacity: 0.8;
+            pointer-events: none;
+            z-index: 1;
+        }
+        /* 雪花飘落动画 */
+        @keyframes snowfall {
+            0% {
+                transform: translate(0, -100px) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(calc(var(--random-x) * 100px), 100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* 背景粒子效果 */
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        /* 粒子浮动动画 */
+        @keyframes particleFloat {
+            0%, 100% {
+                transform: translateY(0) translateX(0);
+                opacity: 0.3;
+            }
+            25% {
+                transform: translateY(-10px) translateX(5px);
+                opacity: 0.7;
+            }
+            50% {
+                transform: translateY(-5px) translateX(-5px);
+                opacity: 0.5;
+            }
+            75% {
+                transform: translateY(5px) translateX(5px);
+                opacity: 0.7;
+            }
+        }
+
+        /* 页面加载动画 */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* 标题闪烁效果 */
+        @keyframes titleGlow {
+            0%, 100% {
+                text-shadow: 0 0 5px rgba(98, 0, 238, 0.5);
+            }
+            50% {
+                text-shadow: 0 0 15px rgba(98, 0, 238, 0.8);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 背景音乐 -->
+    <audio id="bgMusic" loop autoplay>
+        <source src="https://alimov2.a.kwimgs.com/upic/2025/11/23/11/BMjAyNTExMjMxMTUxMjJfMjQyNjEyMTAyMV8xODA1OTYxOTM0ODdfMV8z_b_B884598e71e6a9f96ac6660def3716885.mp4" type="audio/mpeg">
+        您的浏览器不支持音频元素。
+    </audio>
+    
+    <!-- 音乐控制按钮 -->
+    <button class="music-control" id="musicToggle">
+        <svg id="musicIcon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 18V5l12-2v13"></path>
+            <circle cx="6" cy="18" r="3"></circle>
+            <circle cx="18" cy="16" r="3"></circle>
+        </svg>
+    </button>
+
+    <div class="md3-card">
+        <div class="md3-avatar">
+            <img src="https://fk.0ig.cn/1/yibazhan/images/icon.png" alt="未知端口头像">
+        </div>
+        <h1 class="md3-title">一花端口验证成功</h1>
+        <p class="md3-slogan">人生如戏，全靠演技，早日封神</p>
+        <!--<p class="md3-channel">📍 未知端口未知频道</p>-->
+        <p class="md3-gongyi">已公益</p>
+        <div class="md3-time-row" id="countdown-container">
+            <div class="md3-time-item" id="time-item-0">0<br>天</div>
+            <div class="md3-time-item" id="time-item-1">0<br>时</div>
+            <div class="md3-time-item" id="time-item-2">0<br>分</div>
+            <div class="md3-time-item" id="time-item-3">0<br>秒</div>
+        </div>
+        <div class="md3-button-group">
+            <button class="md3-btn">人生如戏</button>
+            <button class="md3-btn">全靠演技</button>
+        </div>
+    </div>
+
+    <script>
+        // 1. 倒计时逻辑
+        let totalSeconds = 0;
+        const timeItems = ['time-item-0', 'time-item-1', 'time-item-2', 'time-item-3'];
+
+        // 更新倒计时显示
+        function updateCountdown() {
+            const days = Math.floor(totalSeconds / 86400);
+            const hours = Math.floor((totalSeconds % 86400) / 3600);
+            const minutes = Math.floor((totalSeconds % 3600) / 60);
+            const seconds = totalSeconds % 60;
+            
+            // 更新页面元素
+            document.getElementById(timeItems[0]).innerHTML = `${days}<br>天`;
+            document.getElementById(timeItems[1]).innerHTML = `${hours}<br>时`;
+            document.getElementById(timeItems[2]).innerHTML = `${minutes}<br>分`;
+            document.getElementById(timeItems[3]).innerHTML = `${seconds}<br>秒`;
+            
+            totalSeconds++; // 每秒递增
+        }
+
+        // 初始更新+每秒定时更新
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+
+        // 2. 背景音乐控制
+        const bgMusic = document.getElementById('bgMusic');
+        const musicToggle = document.getElementById('musicToggle');
+        const musicIcon = document.getElementById('musicIcon');
+        let isPlaying = false;
+
+        // 尝试自动播放音乐
+        function tryPlayMusic() {
+            const playPromise = bgMusic.play();
+            
+            if (playPromise !== undefined) {
+                playPromise.then(() => {
+                    isPlaying = true;
+                    // 更新图标为静音状态
+                    musicIcon.innerHTML = '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line>';
+                }).catch(error => {
+                    console.log("自动播放被阻止，需要用户交互");
+                    isPlaying = false;
+                    // 添加全局点击事件监听，允许用户通过点击页面任何地方来启用音频
+                    document.body.addEventListener('click', enableAudio, { once: true });
+                });
+            }
+        }
+
+        // 启用音频功能
+        function enableAudio() {
+            bgMusic.play().then(() => {
+                isPlaying = true;
+                musicIcon.innerHTML = '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line>';
+            }).catch(e => {
+                console.log("用户交互后播放仍然失败", e);
+            });
+        }
+
+        // 页面加载后尝试播放音乐
+        window.addEventListener('load', tryPlayMusic);
+        
+        // 点击按钮切换音乐播放状态
+        musicToggle.addEventListener('click', function(e) {
+            e.stopPropagation(); // 防止事件冒泡
+            
+            if (isPlaying) {
+                bgMusic.pause();
+                musicIcon.innerHTML = '<path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle>';
+            } else {
+                bgMusic.play();
+                musicIcon.innerHTML = '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line>';
+            }
+            isPlaying = !isPlaying;
+        });
+
+        // 3. 雪花飘落效果（自动持续生成+点击按钮额外生成）
+        function createSnowflakes(count = 20) {
+            const body = document.body;
+
+            for (let i = 0; i < count; i++) {
+                const snowflake = document.createElement('div');
+                snowflake.className = 'snowflake';
+                snowflake.textContent = '❄'; // 雪花符号
+                
+                // 随机属性
+                const left = Math.random() * 100; // 百分比定位
+                const size = Math.random() * 12 + 8; // 雪花大小：8-20px
+                const duration = Math.random() * 8 + 10; // 飘落时长：10-18秒
+                const delay = Math.random() * 5; // 延迟0-5秒
+                const randomX = (Math.random() - 0.5) * 2; // 随机水平移动
+                
+                // 应用样式
+                snowflake.style.left = `${left}%`;
+                snowflake.style.fontSize = `${size}px`;
+                snowflake.style.animation = `snowfall ${duration}s linear ${delay}s forwards`;
+                snowflake.style.opacity = Math.random() * 0.5 + 0.3;
+                snowflake.style.setProperty('--random-x', randomX);
+                
+                // 添加到页面
+                body.appendChild(snowflake);
+                
+                // 动画结束后移除
+                setTimeout(() => {
+                    if (body.contains(snowflake)) {
+                        body.removeChild(snowflake);
+                    }
+                }, (duration + delay) * 1000);
+            }
+        }
+
+        // 自动持续生成雪花
+        setInterval(() => {
+            createSnowflakes(5);
+        }, 1000);
+
+        // 4. 背景粒子效果
+        function createParticles() {
+            const body = document.body;
+            const particleCount = 30;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                
+                // 随机位置和大小
+                const left = Math.random() * 100;
+                const top = Math.random() * 100;
+                const size = Math.random() * 3 + 1;
+                
+                particle.style.left = `${left}%`;
+                particle.style.top = `${top}%`;
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                
+                // 添加闪烁动画
+                particle.style.animation = `particleFloat ${Math.random() * 10 + 5}s infinite ease-in-out`;
+                
+                body.appendChild(particle);
+            }
+        }
+
+        // 创建背景粒子
+        createParticles();
+
+        // 5. MD3按钮涟漪效果
+        document.querySelectorAll('.md3-btn').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                // 创建涟漪元素
+                const ripple = document.createElement('span');
+                ripple.className = 'ripple';
+                
+                // 计算涟漪位置（基于点击坐标）
+                const rect = btn.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                // 设置涟漪位置和大小
+                ripple.style.left = `${x}px`;
+                ripple.style.top = `${y}px`;
+                ripple.style.width = ripple.style.height = `${Math.max(rect.width, rect.height)}px`;
+                
+                // 添加到按钮并在动画结束后移除
+                btn.appendChild(ripple);
+                setTimeout(() => {
+                    if (btn.contains(ripple)) {
+                        btn.removeChild(ripple);
+                    }
+                }, 600);
+                
+                // 点击按钮时额外生成雪花
+                createSnowflakes(30);
+            });
+        });
+    </script>
+</body>
+</html>
